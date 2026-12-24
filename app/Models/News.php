@@ -2,14 +2,16 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasImageUrl;
 use Database\Factories\NewsFactory;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class News extends Model
 {
     /** @use HasFactory<NewsFactory> */
-    use HasFactory;
+    use HasFactory, HasImageUrl;
 
     protected $table = 'news';
 
@@ -32,5 +34,15 @@ class News extends Model
             'published_at' => 'datetime',
             'is_published' => 'boolean',
         ];
+    }
+
+    public function getRouteKeyName(): string
+    {
+        return 'slug';
+    }
+
+    public function scopePublished(Builder $query): Builder
+    {
+        return $query->where('is_published', true);
     }
 }

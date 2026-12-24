@@ -95,17 +95,19 @@
 
             <div class="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
                 <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-8 xl:grid-cols-3">
-                    @foreach ($news as $item)
+                    @forelse ($news as $item)
                         <x-news-card
-                            :title="$item['title']"
-                            :excerpt="$item['excerpt']"
-                            :image="$item['image']"
-                            :image-alt="$item['image_alt']"
-                            :date="$item['published_at']->locale('id')->translatedFormat('j M Y')"
-                            :category="$item['category']"
-                            :href="route('berita.show', $item['slug'])"
+                            :title="$item->title"
+                            :excerpt="$item->excerpt"
+                            :image="$item->image_url"
+                            :image-alt="$item->image_alt ?: $item->title"
+                            :date="$item->published_at?->locale('id')->translatedFormat('j M Y')"
+                            :category="$item->category"
+                            :href="route('berita.show', $item->slug)"
                         />
-                    @endforeach
+                    @empty
+                        <p class="text-body-md text-on-surface-variant">Belum ada berita yang diterbitkan.</p>
+                    @endforelse
                 </div>
 
                 <aside class="flex min-w-0 flex-col gap-4 lg:col-span-4">
@@ -118,15 +120,17 @@
                     </div>
 
                     <div class="flex flex-col gap-3">
-                        @foreach ($announcements as $announcement)
+                        @forelse ($announcements as $announcement)
                             <x-announcement-item
-                                :title="$announcement['title']"
-                                :date="$announcement['published_at']->locale('id')->translatedFormat('j M Y')"
-                                :category="$announcement['category']"
-                                :excerpt="$announcement['excerpt']"
-                                :href="route('pengumuman.show', $announcement['slug'])"
+                                :title="$announcement->title"
+                                :date="$announcement->published_at?->locale('id')->translatedFormat('j M Y')"
+                                :category="$announcement->category"
+                                :excerpt="$announcement->excerpt"
+                                :href="route('pengumuman.show', $announcement->slug)"
                             />
-                        @endforeach
+                        @empty
+                            <p class="text-body-md text-on-surface-variant">Belum ada pengumuman yang diterbitkan.</p>
+                        @endforelse
                     </div>
                 </aside>
             </div>
@@ -190,15 +194,34 @@
             />
 
             <div class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                @foreach ($faculties as $faculty)
-                    <article class="flex h-full flex-col gap-3 rounded-xl border border-outline-variant bg-surface p-5 transition hover:border-primary/40 hover:shadow-md hover:shadow-charcoal/5">
-                        <span class="flex h-11 w-11 items-center justify-center rounded-lg bg-primary-container text-primary">
-                            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">{{ $faculty['icon'] }}</span>
-                        </span>
-                        <h3 class="font-display text-title-lg text-on-surface">{{ $faculty['name'] }}</h3>
-                        <p class="text-body-md text-on-surface-variant">{{ $faculty['description'] }}</p>
+                @forelse ($studyPrograms as $program)
+                    <article class="flex h-full flex-col overflow-hidden rounded-xl border border-outline-variant bg-surface transition hover:border-primary/40 hover:shadow-md hover:shadow-charcoal/5">
+                        @if ($program->image_url)
+                            <div class="aspect-[16/10] overflow-hidden bg-surface-low">
+                                <img src="{{ $program->image_url }}" alt="{{ $program->name }}" loading="lazy" class="h-full w-full object-cover">
+                            </div>
+                        @else
+                            <div class="flex aspect-[16/10] items-center justify-center bg-gradient-to-br from-primary-container to-surface-default text-primary">
+                                <span class="material-symbols-outlined text-[40px]" aria-hidden="true">school</span>
+                            </div>
+                        @endif
+
+                        <div class="flex flex-1 flex-col gap-2 p-5">
+                            <div class="flex flex-wrap items-center gap-2 text-label-md">
+                                @if ($program->degree)
+                                    <span class="rounded-full bg-primary-container px-2.5 py-1 text-on-primary-container">{{ $program->degree }}</span>
+                                @endif
+                                @if ($program->faculty)
+                                    <span class="text-outline">{{ $program->faculty }}</span>
+                                @endif
+                            </div>
+                            <h3 class="font-display text-title-lg text-on-surface">{{ $program->name }}</h3>
+                            <p class="line-clamp-3 text-body-md text-on-surface-variant">{{ $program->description }}</p>
+                        </div>
                     </article>
-                @endforeach
+                @empty
+                    <p class="text-body-md text-on-surface-variant">Belum ada program studi yang diterbitkan.</p>
+                @endforelse
             </div>
         </div>
     </section>
@@ -212,15 +235,26 @@
             />
 
             <div class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                @foreach ($facilities as $facility)
-                    <article class="flex h-full flex-col gap-3 rounded-xl border border-outline-variant bg-surface p-5 transition hover:border-primary/40 hover:shadow-md hover:shadow-charcoal/5">
-                        <span class="flex h-11 w-11 items-center justify-center rounded-lg bg-primary-container text-primary">
-                            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">{{ $facility['icon'] }}</span>
-                        </span>
-                        <h3 class="font-display text-title-lg text-on-surface">{{ $facility['name'] }}</h3>
-                        <p class="text-body-md text-on-surface-variant">{{ $facility['description'] }}</p>
+                @forelse ($facilities as $facility)
+                    <article class="flex h-full flex-col overflow-hidden rounded-xl border border-outline-variant bg-surface transition hover:border-primary/40 hover:shadow-md hover:shadow-charcoal/5">
+                        @if ($facility->image_url)
+                            <div class="aspect-[16/10] overflow-hidden bg-surface-low">
+                                <img src="{{ $facility->image_url }}" alt="{{ $facility->name }}" loading="lazy" class="h-full w-full object-cover">
+                            </div>
+                        @else
+                            <div class="flex aspect-[16/10] items-center justify-center bg-gradient-to-br from-primary-container to-surface-default text-primary">
+                                <span class="material-symbols-outlined text-[40px]" aria-hidden="true">{{ $facility->icon ?: 'domain' }}</span>
+                            </div>
+                        @endif
+
+                        <div class="flex flex-1 flex-col gap-2 p-5">
+                            <h3 class="font-display text-title-lg text-on-surface">{{ $facility->name }}</h3>
+                            <p class="text-body-md text-on-surface-variant">{{ $facility->description }}</p>
+                        </div>
                     </article>
-                @endforeach
+                @empty
+                    <p class="text-body-md text-on-surface-variant">Belum ada fasilitas yang diterbitkan.</p>
+                @endforelse
             </div>
         </div>
     </section>

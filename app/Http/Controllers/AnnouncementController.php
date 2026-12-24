@@ -2,23 +2,27 @@
 
 namespace App\Http\Controllers;
 
-use App\Support\DummyData;
+use App\Models\Announcement;
 use Illuminate\Contracts\View\View;
 
 class AnnouncementController extends Controller
 {
     public function index(): View
     {
+        $announcements = Announcement::published()
+            ->latest('published_at')
+            ->latest('id')
+            ->paginate(10)
+            ->withQueryString();
+
         return view('pages.announcements.index', [
-            'announcements' => DummyData::announcements(),
+            'announcements' => $announcements,
         ]);
     }
 
     public function show(string $slug): View
     {
-        $announcement = collect(DummyData::announcements())->firstWhere('slug', $slug);
-
-        abort_if($announcement === null, 404);
+        $announcement = Announcement::published()->where('slug', $slug)->firstOrFail();
 
         return view('pages.announcements.show', [
             'announcement' => $announcement,

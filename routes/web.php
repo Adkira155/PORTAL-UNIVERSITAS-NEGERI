@@ -1,11 +1,18 @@
 <?php
 
+use App\Http\Controllers\Admin\AnnouncementController as AdminAnnouncementController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\FacilityController as AdminFacilityController;
+use App\Http\Controllers\Admin\NewsController as AdminNewsController;
+use App\Http\Controllers\Admin\PageController as AdminPageController;
+use App\Http\Controllers\Admin\StudyProgramController as AdminStudyProgramController;
+use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\CalendarController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\NewsController;
+use App\Http\Controllers\PageController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -17,6 +24,8 @@ Route::get('/pengumuman', [AnnouncementController::class, 'index'])->name('pengu
 Route::get('/pengumuman/{slug}', [AnnouncementController::class, 'show'])->name('pengumuman.show');
 
 Route::get('/kalender-akademik', [CalendarController::class, 'index'])->name('kalender-akademik');
+
+Route::get('/halaman/{slug}', [PageController::class, 'show'])->name('halaman.show');
 
 Route::get('/program-studi', fn () => redirect()->to(route('home').'#program-studi'))->name('program-studi');
 Route::get('/fasilitas', fn () => redirect()->to(route('home').'#fasilitas'))->name('fasilitas');
@@ -34,15 +43,33 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::middleware('role:admin,editor')->group(function () {
-        Route::view('/berita', 'admin.placeholder', ['title' => 'Manajemen Berita', 'description' => 'Kelola berita kampus.'])->name('berita.index');
-        Route::view('/pengumuman', 'admin.placeholder', ['title' => 'Manajemen Pengumuman', 'description' => 'Kelola pengumuman resmi kampus.'])->name('pengumuman.index');
-        Route::view('/kalender-akademik', 'admin.placeholder', ['title' => 'Kalender Akademik', 'description' => 'Kelola kegiatan kalender akademik.'])->name('kalender-akademik.index');
+        Route::resource('berita', AdminNewsController::class)
+            ->except(['show'])
+            ->parameters(['berita' => 'news']);
+
+        Route::resource('pengumuman', AdminAnnouncementController::class)
+            ->except(['show'])
+            ->parameters(['pengumuman' => 'announcement']);
+
+        Route::view('/kalender-akademik', 'admin.placeholder', [
+            'title' => 'Kalender Akademik',
+            'description' => 'Kelola kegiatan kalender akademik.',
+        ])->name('kalender-akademik.index');
     });
 
     Route::middleware('role:admin')->group(function () {
-        Route::view('/users', 'admin.placeholder', ['title' => 'Manajemen Pengguna', 'description' => 'Kelola akun pengguna portal admin.'])->name('users.index');
-        Route::view('/program-studi', 'admin.placeholder', ['title' => 'Program Studi', 'description' => 'Kelola data program studi dan fakultas.'])->name('program-studi.index');
-        Route::view('/fasilitas', 'admin.placeholder', ['title' => 'Fasilitas', 'description' => 'Kelola data fasilitas kampus.'])->name('fasilitas.index');
-        Route::view('/halaman', 'admin.placeholder', ['title' => 'Halaman', 'description' => 'Kelola halaman statis situs.'])->name('halaman.index');
+        Route::resource('users', AdminUserController::class)->except(['show']);
+
+        Route::resource('program-studi', AdminStudyProgramController::class)
+            ->except(['show'])
+            ->parameters(['program-studi' => 'studyProgram']);
+
+        Route::resource('fasilitas', AdminFacilityController::class)
+            ->except(['show'])
+            ->parameters(['fasilitas' => 'facility']);
+
+        Route::resource('halaman', AdminPageController::class)
+            ->except(['show'])
+            ->parameters(['halaman' => 'page']);
     });
 });

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasImageUrl;
 use Database\Factories\AcademicEventFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -9,7 +10,7 @@ use Illuminate\Database\Eloquent\Model;
 class AcademicEvent extends Model
 {
     /** @use HasFactory<AcademicEventFactory> */
-    use HasFactory;
+    use HasFactory, HasImageUrl;
 
     protected $fillable = [
         'title',

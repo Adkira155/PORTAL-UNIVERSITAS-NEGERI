@@ -22,7 +22,7 @@
 
     <section class="bg-surface">
         <div class="mx-auto w-full max-w-4xl px-4 py-10 lg:px-6 lg:py-14">
-            @if (empty($announcements))
+            @if ($announcements->isEmpty())
                 <div class="rounded-2xl border border-dashed border-outline-variant bg-surface-low p-8 text-center">
                     <span class="material-symbols-outlined text-[40px] text-outline" aria-hidden="true">campaign</span>
                     <h2 class="mt-3 font-display text-headline-sm text-on-surface">Belum Ada Pengumuman</h2>
@@ -32,13 +32,17 @@
                 <div class="flex flex-col gap-3">
                     @foreach ($announcements as $announcement)
                         <x-announcement-item
-                            :title="$announcement['title']"
-                            :date="$announcement['published_at']->locale('id')->translatedFormat('j M Y')"
-                            :category="$announcement['category']"
-                            :excerpt="$announcement['excerpt']"
-                            :href="route('pengumuman.show', $announcement['slug'])"
+                            :title="$announcement->title"
+                            :date="$announcement->published_at?->locale('id')->translatedFormat('j M Y')"
+                            :category="$announcement->category"
+                            :excerpt="$announcement->excerpt"
+                            :href="route('pengumuman.show', $announcement->slug)"
                         />
                     @endforeach
+                </div>
+
+                <div class="mt-10">
+                    <x-pagination :paginator="$announcements" />
                 </div>
             @endif
         </div>

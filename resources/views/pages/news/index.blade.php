@@ -34,13 +34,13 @@
                 <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                     @foreach ($news as $item)
                         <x-news-card
-                            :title="$item['title']"
-                            :excerpt="$item['excerpt']"
-                            :image="$item['image']"
-                            :image-alt="$item['image_alt']"
-                            :date="$item['published_at']->locale('id')->translatedFormat('j M Y')"
-                            :category="$item['category']"
-                            :href="route('berita.show', $item['slug'])"
+                            :title="$item->title"
+                            :excerpt="$item->excerpt"
+                            :image="$item->image_url"
+                            :image-alt="$item->image_alt ?: $item->title"
+                            :date="$item->published_at?->locale('id')->translatedFormat('j M Y')"
+                            :category="$item->category"
+                            :href="route('berita.show', $item->slug)"
                         />
                     @endforeach
                 </div>
