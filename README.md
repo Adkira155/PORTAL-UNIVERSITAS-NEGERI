@@ -1,58 +1,69 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Portal Universitas Negeri
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web **Portal Universitas Negeri** dengan modul khusus **Kalender Akademik dan Filter Semester**, dibangun menggunakan **Laravel 13** sebagai tugas Ujian Akhir Semester (UAS) mata kuliah **Desain Web** di Politeknik Negeri Banjarmasin. Portal ini menyediakan informasi resmi kampus bagi publik sekaligus panel admin berbasis peran (*role*) untuk mengelola seluruh konten.
 
-## About Laravel
+- **Demo Online (Vercel):** https://portal-universitas-negeri.vercel.app/
+- **Repositori GitHub:** https://github.com/Adkira155/PORTAL-UNIVERSITAS-NEGERI
+- **Penyusun:** Adinda Ridha Salsabila (NIM. C030325002)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Fitur Utama
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Halaman Publik
+- **Beranda:** Menampilkan hero section, sambutan rektor, berita terbaru, pengumuman resmi, visi-misi, program studi & fakultas, serta fasilitas kampus.
+- **Kalender Akademik (Modul Khusus):** Jadwal kegiatan registrasi, perkuliahan, ujian, hingga wisuda dengan fitur **Filter Tahun Akademik** dan **Semester (Ganjil/Genap)**.
+- **Berita & Pengumuman:** Halaman daftar berita/pengumuman dengan paginasi serta halaman detail berbasis *slug*.
+- **Profil & Akademik:** Informasi Program Studi, Fasilitas Kampus, dan Halaman Statis.
 
-## Learning Laravel
+### Panel Admin
+- **Autentikasi & Otorisasi:** Login/logout berbasis session dengan pembatasan akses menggunakan middleware `EnsureRole`.
+  - **Admin:** Akses penuh ke seluruh modul (Berita, Pengumuman, Kalender Akademik, Program Studi, Fasilitas, Halaman Statis, dan Manajemen Pengguna).
+  - **Editor:** Hanya dapat mengelola Berita, Pengumuman, dan Kalender Akademik (akses ke modul lain ditolak dengan HTTP `403`).
+- **Manajemen Konten (CRUD):** Pengelolaan penuh seluruh data beserta validasi sisi server berbahasa Indonesia, *slug* unik otomatis, dan unggah gambar (maks. 2 MB) ke penyimpanan cloud.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+---
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Rancangan Basis Data
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+Skema basis data dirancang netral (kompatibel MySQL dan PostgreSQL) tanpa SQL mentah atau tipe `enum` khusus:
+- `users` (dilengkapi kolom `role`: `admin` / `editor`)
+- `news` (berita kampus)
+- `announcements` (pengumuman resmi)
+- `study_programs` (program studi & fakultas)
+- `facilities` (fasilitas kampus)
+- `pages` (halaman statis)
+- `academic_events` (modul khusus kalender akademik dengan kolom `academic_year`, `semester`, `category`, `start_date`, `end_date`, `location`, `description`, dan `is_published` yang dilengkapi indeks)
 
-## Agentic Development
+---
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Teknologi yang Digunakan
 
-```bash
-composer require laravel/boost --dev
+- **Backend:** PHP (8.4 lokal / 8.5 runtime `vercel-php@0.9.0`) & **Laravel 13**
+- **Frontend:** Blade Template Engine, **Tailwind CSS** (via Vite), dan **Alpine.js**
+- **Basis Data:** MySQL (lokal) & **PostgreSQL (Supabase)** (produksi)
+- **Penyimpanan Berkas:** **Supabase Storage** (protokol S3, bucket publik `uploads`)
+- **Pengujian:** PHPUnit (`AcademicEventTest`, `AdminCrudTest`, `AuthAndRoleTest`, `ExampleTest`) — **31 passed (217 assertions)**
+- **Deployment:** **Vercel** (`api/index.php`, `vercel.json`, `.vercelignore`)
+- **Alat Bantu Pengembangan:** Google Stitch, Antigravity IDE (MCP Stitch), OpenCode, Git/GitHub
 
-php artisan boost:install
-```
+---
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+## Dokumentasi & Struktur Proyek
 
-## Contributing
+Proyek ini dilengkapi dengan dokumentasi pengembangan dan desain:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+- `docs/PRD.md` — *Product Requirements Document* (spesifikasi & kebutuhan fitur)
+- `AGENTS.md` — Panduan konteks proyek dan batasan teknis untuk agen AI
+- `PROMPT.md` & `docs/prompt-*.md` — Kumpulan prompt desain, frontend, backend, dan deployment
+- `docs/revisi-desain.md` — Catatan riwayat revisi desain
+- `design/` — Hasil ekspor desain UI dari Google Stitch (`beranda.html`, `kalender-akademik.html`, `daftar_berita.html`, `detail_berita.html`, `login_admin.html`, `dashboard_admin_kalender_akademik.html`, dan `RINGKASAN.md`)
 
-## Code of Conduct
+---
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Cara Menjalankan di Lokal
 
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+1. **Clone repositori**
+   ```bash
+   git clone [https://github.com/Adkira155/PORTAL-UNIVERSITAS-NEGERI.git](https://github.com/Adkira155/PORTAL-UNIVERSITAS-NEGERI.git)
+   cd PORTAL-UNIVERSITAS-NEGERI
