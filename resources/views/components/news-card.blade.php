@@ -34,8 +34,8 @@
         </div>
 
         <h3 class="font-display text-title-lg text-on-surface">
-            <a href="{{ $href }}" class="line-clamp-2 rounded-sm transition hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40">
-                {{ $title }}
+            <a href="{{ $href }}" class="flex min-h-11 items-center rounded-sm transition hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40">
+                <span>{{ $title }}</span>
             </a>
         </h3>
 

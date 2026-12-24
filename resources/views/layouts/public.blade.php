@@ -15,19 +15,19 @@
 <body class="flex min-h-screen flex-col bg-surface font-sans text-on-surface antialiased">
     @php
         $navItems = [
-            ['label' => 'Beranda', 'href' => url('/'), 'active' => request()->is('/')],
-            ['label' => 'Kalender Akademik', 'href' => url('/kalender-akademik'), 'active' => request()->is('kalender-akademik*')],
-            ['label' => 'Berita', 'href' => url('/berita'), 'active' => request()->is('berita*')],
-            ['label' => 'Program Studi', 'href' => url('/program-studi'), 'active' => request()->is('program-studi*')],
-            ['label' => 'Fasilitas', 'href' => url('/fasilitas'), 'active' => request()->is('fasilitas*')],
+            ['label' => 'Beranda', 'href' => route('home'), 'active' => request()->routeIs('home')],
+            ['label' => 'Kalender Akademik', 'href' => route('kalender-akademik'), 'active' => request()->routeIs('kalender-akademik')],
+            ['label' => 'Berita', 'href' => route('berita.index'), 'active' => request()->routeIs('berita.*')],
+            ['label' => 'Program Studi', 'href' => route('program-studi'), 'active' => request()->routeIs('program-studi')],
+            ['label' => 'Fasilitas', 'href' => route('fasilitas'), 'active' => request()->routeIs('fasilitas')],
         ];
-        $loginUrl = url('/login');
+        $loginUrl = route('login');
     @endphp
 
     <div x-data="{ mobileOpen: false }" x-effect="document.body.classList.toggle('overflow-hidden', mobileOpen)" @keydown.escape.window="mobileOpen = false" class="flex min-h-screen flex-col">
         <header class="sticky top-0 z-40 border-b border-outline-variant bg-surface/95 backdrop-blur">
             <div class="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-4 px-4 lg:px-6">
-                <a href="{{ url('/') }}" class="flex min-h-11 items-center gap-3 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40">
+                <a href="{{ route('home') }}" class="flex min-h-11 items-center gap-3 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40">
                     <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary text-on-primary">
                         <span class="material-symbols-outlined text-[24px]" aria-hidden="true">school</span>
                     </span>
@@ -131,7 +131,7 @@
             <div class="mx-auto w-full max-w-7xl px-4 py-12 lg:px-6 lg:py-16">
                 <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
                     <div class="flex flex-col gap-4 sm:col-span-2">
-                        <a href="{{ url('/') }}" class="flex min-h-11 w-fit items-center gap-3 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container">
+                        <a href="{{ route('home') }}" class="flex min-h-11 w-fit items-center gap-3 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container">
                             <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary text-on-primary">
                                 <span class="material-symbols-outlined text-[24px]" aria-hidden="true">school</span>
                             </span>
@@ -149,10 +149,10 @@
                         <h2 class="mb-3 font-display text-title-md font-semibold">Tautan Akademik</h2>
                         <ul class="flex flex-col">
                             <li>
-                                <a href="{{ url('/kalender-akademik') }}" class="inline-flex min-h-11 items-center text-body-md text-white/75 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container">Kalender Akademik</a>
+                                <a href="{{ route('kalender-akademik') }}" class="inline-flex min-h-11 items-center text-body-md text-white/75 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container">Kalender Akademik</a>
                             </li>
                             <li>
-                                <a href="{{ url('/berita') }}" class="inline-flex min-h-11 items-center text-body-md text-white/75 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container">Berita &amp; Pengumuman</a>
+                                <a href="{{ route('berita.index') }}" class="inline-flex min-h-11 items-center text-body-md text-white/75 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container">Berita &amp; Pengumuman</a>
                             </li>
                             <li>
                                 <a href="{{ $loginUrl }}" class="inline-flex min-h-11 items-center text-body-md text-white/75 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container">Portal Admin</a>
