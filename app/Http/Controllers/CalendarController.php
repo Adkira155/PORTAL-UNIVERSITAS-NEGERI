@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Support\DummyData;
+use App\Models\AcademicEvent;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 
@@ -10,12 +10,18 @@ class CalendarController extends Controller
 {
     public function index(Request $request): View
     {
-        $years = DummyData::academicYears();
-        $semesters = DummyData::semesters();
+        $years = AcademicEvent::query()
+            ->published()
+            ->select('academic_year')
+            ->distinct()
+            ->orderByDesc('academic_year')
+            ->pluck('academic_year');
 
-        $year = (string) $request->query('tahun', '2026/2027');
-        if (! array_key_exists($year, $years)) {
-            $year = '2026/2027';
+        $semesters = AcademicEvent::SEMESTERS;
+
+        $year = (string) $request->query('academic_year', $years->first() ?? '');
+        if ($year === '' || ! $years->contains($year)) {
+            $year = $years->first();
         }
 
         $semester = strtolower((string) $request->query('semester', 'ganjil'));
@@ -23,12 +29,14 @@ class CalendarController extends Controller
             $semester = 'ganjil';
         }
 
-        $events = collect(DummyData::events())
-            ->filter(fn (array $event) => $event['academic_year'] === $year
-                && strtolower($event['semester']) === $semester)
-            ->sortBy(fn (array $event) => $event['start_date']->timestamp)
-            ->values()
-            ->all();
+        $events = AcademicEvent::query()
+            ->published()
+            ->forAcademicYear($year ?? '')
+            ->forSemester($semester)
+            ->orderBy('start_date')
+            ->orderBy('id')
+            ->paginate(10)
+            ->withQueryString();
 
         return view('pages.calendar.index', [
             'years' => $years,

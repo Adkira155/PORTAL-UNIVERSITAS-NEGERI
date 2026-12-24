@@ -163,6 +163,11 @@ return [
         'description' => 'deskripsi',
         'icon' => 'ikon',
         'remove_image' => 'hapus gambar',
+        'academic_year' => 'tahun akademik',
+        'semester' => 'semester',
+        'start_date' => 'tanggal mulai',
+        'end_date' => 'tanggal selesai',
+        'location' => 'lokasi',
     ],
 
 ];

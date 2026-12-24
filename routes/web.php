@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AnnouncementController as AdminAnnouncementController;
+use App\Http\Controllers\Admin\AcademicEventController as AdminAcademicEventController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\FacilityController as AdminFacilityController;
 use App\Http\Controllers\Admin\NewsController as AdminNewsController;
@@ -51,10 +52,9 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
             ->except(['show'])
             ->parameters(['pengumuman' => 'announcement']);
 
-        Route::view('/kalender-akademik', 'admin.placeholder', [
-            'title' => 'Kalender Akademik',
-            'description' => 'Kelola kegiatan kalender akademik.',
-        ])->name('kalender-akademik.index');
+        Route::resource('kalender-akademik', AdminAcademicEventController::class)
+            ->except(['show'])
+            ->parameters(['kalender-akademik' => 'academicEvent']);
     });
 
     Route::middleware('role:admin')->group(function () {
