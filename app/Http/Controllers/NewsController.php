@@ -21,9 +21,9 @@ class NewsController extends Controller
         ]);
     }
 
-    public function show(string $slug): View
+    public function show(News $news): View
     {
-        $news = News::published()->where('slug', $slug)->firstOrFail();
+        abort_unless($news->is_published, 404);
 
         return view('pages.news.show', [
             'news' => $news,

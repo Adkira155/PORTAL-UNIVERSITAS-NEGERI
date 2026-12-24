@@ -7,9 +7,9 @@ use Illuminate\Contracts\View\View;
 
 class PageController extends Controller
 {
-    public function show(string $slug): View
+    public function show(Page $page): View
     {
-        $page = Page::published()->where('slug', $slug)->firstOrFail();
+        abort_unless($page->is_published, 404);
 
         return view('pages.pages.show', [
             'page' => $page,

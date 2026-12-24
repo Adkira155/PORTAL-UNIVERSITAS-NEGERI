@@ -20,9 +20,9 @@ class AnnouncementController extends Controller
         ]);
     }
 
-    public function show(string $slug): View
+    public function show(Announcement $announcement): View
     {
-        $announcement = Announcement::published()->where('slug', $slug)->firstOrFail();
+        abort_unless($announcement->is_published, 404);
 
         return view('pages.announcements.show', [
             'announcement' => $announcement,
