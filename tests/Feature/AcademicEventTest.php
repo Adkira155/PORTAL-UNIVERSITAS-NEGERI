@@ -73,6 +73,13 @@ class AcademicEventTest extends TestCase
             'is_published' => true,
         ]);
 
+        AcademicEvent::factory()->unpublished()->create([
+            'title' => 'Kegiatan Genap Draf',
+            'academic_year' => '2025/2026',
+            'semester' => 'genap',
+            'start_date' => '2026-02-20',
+        ]);
+
         $response = $this->get(route('kalender-akademik', [
             'academic_year' => '2025/2026',
             'semester' => 'genap',
@@ -81,6 +88,7 @@ class AcademicEventTest extends TestCase
         $response->assertOk()
             ->assertSee('Kegiatan Genap 1')
             ->assertDontSee('Kegiatan Ganjil Lain')
+            ->assertDontSee('Kegiatan Genap Draf')
             ->assertSee('?academic_year=2025%2F2026&amp;semester=genap&amp;page=2', false);
     }
 
@@ -143,5 +151,54 @@ class AcademicEventTest extends TestCase
             ])
             ->assertRedirect(route('admin.kalender-akademik.create'))
             ->assertSessionHasErrors(['title', 'academic_year', 'semester', 'category', 'end_date']);
+    }
+public function test_admin_dapat_membuat_kegiatan_kalender_valid(): void
+    {
+        $admin = User::factory()->admin()->create();
+
+        $this->actingAs($admin)
+            ->post(route('admin.kalender-akademik.store'), [
+                'title' => 'Wisuda Semester Genap',
+                'description' => 'Upacara wisuda periode II.',
+                'location' => 'Auditorium Kampus',
+                'academic_year' => '2026/2027',
+                'semester' => 'genap',
+                'category' => 'lainnya',
+                'start_date' => '2027-06-26',
+                'end_date' => '2027-06-26',
+                'is_published' => '1',
+            ])
+            ->assertRedirect(route('admin.kalender-akademik.index'))
+            ->assertSessionHasNoErrors();
+
+        $this->assertDatabaseHas('academic_events', [
+            'title' => 'Wisuda Semester Genap',
+            'slug' => 'wisuda-semester-genap',
+            'academic_year' => '2026/2027',
+            'semester' => 'genap',
+            'category' => 'lainnya',
+            'is_published' => true,
+        ]);
+    }
+
+    public function test_validasi_menolak_end_date_sebelum_start_date(): void
+    {
+        $admin = User::factory()->admin()->create();
+
+        $this->actingAs($admin)
+            ->from(route('admin.kalender-akademik.create'))
+            ->post(route('admin.kalender-akademik.store'), [
+                'title' => 'Kegiatan Tanggal Tidak Valid',
+                'academic_year' => '2026/2027',
+                'semester' => 'ganjil',
+                'category' => 'krs',
+                'start_date' => '2026-09-10',
+                'end_date' => '2026-09-01',
+                'is_published' => '1',
+            ])
+            ->assertRedirect(route('admin.kalender-akademik.create'))
+            ->assertSessionHasErrors(['end_date']);
+
+        $this->assertDatabaseCount('academic_events', 0);
     }
 }
