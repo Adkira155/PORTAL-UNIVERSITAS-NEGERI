@@ -1,0 +1,468 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin — Universitas Negeri</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1E56A0',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#164480',
+        'primary-container': '#D6E3FF',
+        'on-primary-container': '#001B3E',
+        'charcoal': '#2D343E',
+        'on-charcoal': '#FFFFFF',
+        'charcoal-soft': '#3F4852',
+        'secondary': '#424A54',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EBF1FA',
+        'on-secondary-container': '#1E252D',
+        'background': '#FFFFFF',
+        'on-background': '#14181F',
+        'surface': '#FFFFFF',
+        'on-surface': '#14181F',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F5F8FC',
+        'surface-container': '#EBF1FA',
+        'surface-container-high': '#E0E8F5',
+        'on-surface-variant': '#333B46',
+        'outline': '#5D636E',
+        'outline-variant': '#D5DCE6',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '40px',
+        'section-lg': '64px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-container-low text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sidebar (Charcoal Lembut) -->
+    <aside id="admin-sidebar" class="hidden lg:flex lg:w-64 lg:shrink-0 min-h-[1024px] bg-charcoal text-on-charcoal flex-col justify-between border-r border-charcoal-soft" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-lg flex items-center gap-gutter-sm border-b border-charcoal-soft">
+          <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">school</span>
+          </div>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-charcoal">Admin Akademik</span>
+        </div>
+
+        <nav aria-label="Navigasi Admin" class="p-gutter-md flex flex-col gap-gutter-xs">
+          <a href="#" class="min-h-[44px] flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-lg">Kalender Akademik</span>
+          </a>
+          <a href="../daftar-berita/DaftarBerita.html" class="min-h-[44px] flex items-center gap-gutter-sm px-3 py-2.5 rounded text-surface-container-high hover:bg-charcoal-soft font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">newspaper</span>
+            <span data-design-text-token="label-lg">Kelola Berita</span>
+          </a>
+          <a href="../beranda/Beranda.html" class="min-h-[44px] flex items-center gap-gutter-sm px-3 py-2.5 rounded text-surface-container-high hover:bg-charcoal-soft font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">public</span>
+            <span data-design-text-token="label-lg">Lihat Portal Publik</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-charcoal-soft flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm px-2">
+          <div class="w-8 h-8 rounded-full bg-charcoal-soft text-on-charcoal flex items-center justify-center font-label text-label-md">SA</div>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-charcoal">Staf BAAK</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-surface-container-high">Administrator</span>
+          </div>
+        </div>
+        <a href="../login-admin/LoginAdmin.html" class="min-h-[44px] flex items-center gap-gutter-sm px-3 py-2 rounded text-surface-container-high hover:bg-charcoal-soft font-label text-label-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-md">Keluar</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Bar -->
+      <header class="h-16 bg-surface border-b border-outline-variant px-page-margin lg:px-gutter-xl flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button id="sidebar-toggle-btn" type="button" aria-label="Buka menu admin" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded text-on-surface hover:bg-surface-container-low shrink-0">
+            <span class="material-symbols-outlined text-[24px]">menu</span>
+          </button>
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">
+            Kelola Kalender Akademik
+          </h1>
+        </div>
+
+        <button id="btn-new-event" type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="shrink-0 min-h-[44px] inline-flex items-center justify-center gap-gutter-xs px-3 sm:px-gutter-md py-2 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Tambah Kegiatan</span>
+        </button>
+      </header>
+
+      <!-- Mobile Sidebar Drawer -->
+      <div id="mobile-admin-nav" hidden class="lg:hidden bg-charcoal text-on-charcoal px-page-margin py-gutter-md border-b border-charcoal-soft">
+        <nav class="flex flex-col gap-gutter-xs">
+          <a href="#" class="min-h-[44px] flex items-center px-3 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg">Kalender Akademik</a>
+          <a href="../daftar-berita/DaftarBerita.html" class="min-h-[44px] flex items-center px-3 py-2.5 rounded text-surface-container-high font-label text-label-lg">Kelola Berita</a>
+          <a href="../beranda/Beranda.html" class="min-h-[44px] flex items-center px-3 py-2.5 rounded text-surface-container-high font-label text-label-lg">Lihat Portal Publik</a>
+          <a href="../login-admin/LoginAdmin.html" class="min-h-[44px] flex items-center px-3 py-2.5 rounded text-surface-container-high font-label text-label-lg">Keluar</a>
+        </nav>
+      </div>
+
+      <!-- Content Grid: Tabel + Form Tambah/Ubah -->
+      <main class="flex-1 p-page-margin lg:p-gutter-xl grid grid-cols-1 xl:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Tabel Kalender Akademik -->
+        <section class="xl:col-span-7 flex flex-col gap-gutter-md">
+          <div class="bg-surface border border-outline-variant rounded-lg p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Daftar Kegiatan (2026/2027)</span>
+            <span id="admin-count" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">5 kegiatan terdaftar</span>
+          </div>
+
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto border border-outline-variant rounded-lg bg-surface">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-container-low border-b border-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant">
+                    <span data-design-text-token="label-md">Tanggal</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant">
+                    <span data-design-text-token="label-md">Judul Kegiatan</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant">
+                    <span data-design-text-token="label-md">Semester</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant">
+                    <span data-design-text-token="label-md">Kategori</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant">
+                    <span data-design-text-token="label-md">Status</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant text-right">
+                    <span data-design-text-token="label-md">Aksi</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="admin-table-body" class="divide-y divide-outline-variant">
+                <!-- Diisi JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Form Tambah / Ubah Kegiatan -->
+        <section class="xl:col-span-5 bg-surface border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="pb-gutter-sm border-b border-outline-variant flex items-center justify-between">
+            <h2 id="form-heading" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+              Tambah Kegiatan Baru
+            </h2>
+            <span id="form-mode-badge" data-design-text-token="label-md" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-md">
+              Mode Tambah
+            </span>
+          </div>
+
+          <form id="event-form" class="flex flex-col gap-gutter-md">
+            <input type="hidden" id="edit-index" value="-1">
+
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Judul Kegiatan</span>
+              <input id="input-judul" type="text" placeholder="Contoh: Pengisian KRS Semester Ganjil" required class="w-full min-h-[44px] rounded border border-outline-variant bg-surface px-gutter-md py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Tahun Akademik</span>
+                <select id="input-tahun" class="min-h-[44px] rounded border border-outline-variant bg-surface px-gutter-md py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option value="2026/2027">2026/2027</option>
+                  <option value="2025/2026">2025/2026</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Semester</span>
+                <select id="input-semester" class="min-h-[44px] rounded border border-outline-variant bg-surface px-gutter-md py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option value="Ganjil">Ganjil</option>
+                  <option value="Genap">Genap</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Tanggal Pelaksanaan</span>
+                <input id="input-tanggal" type="text" placeholder="18 – 28 Agu 2026" required class="w-full min-h-[44px] rounded border border-outline-variant bg-surface px-gutter-md py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Kategori</span>
+                <select id="input-kategori" class="min-h-[44px] rounded border border-outline-variant bg-surface px-gutter-md py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option value="Registrasi">Registrasi</option>
+                  <option value="Perkuliahan">Perkuliahan</option>
+                  <option value="Ujian">Ujian</option>
+                  <option value="Wisuda">Wisuda</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Status Publikasi</span>
+              <select id="input-status" class="min-h-[44px] rounded border border-outline-variant bg-surface px-gutter-md py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                <option value="Terbit">Terbit</option>
+                <option value="Draf">Draf</option>
+              </select>
+            </label>
+
+            <div class="pt-gutter-sm flex flex-wrap items-center justify-end gap-gutter-sm border-t border-outline-variant">
+              <button id="btn-cancel-form" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="min-h-[44px] inline-flex items-center justify-center px-gutter-lg py-2.5 rounded bg-surface text-charcoal border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Batal</span>
+              </button>
+              <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="min-h-[44px] inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save</span>
+                <span id="submit-label" data-design-text-token="label-lg" class="font-label text-label-lg">Simpan Kegiatan</span>
+              </button>
+            </div>
+          </form>
+        </section>
+
+      </main>
+
+      <!-- Footer -->
+      <footer class="bg-charcoal text-on-charcoal">
+        <div class="max-w-7xl mx-auto px-page-margin lg:px-gutter-xl py-section-sm grid grid-cols-1 md:grid-cols-3 gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">school</span>
+              </div>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-charcoal">Universitas Negeri</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-surface-container-high">
+              Jl. Pendidikan Nasional No. 1, Kompleks Kampus Terpadu, Indonesia 16424.
+            </p>
+          </div>
+          <div class="flex flex-col gap-gutter-sm">
+            <h4 data-design-text-token="label-lg" class="font-label text-label-lg text-on-charcoal">Tautan Akademik</h4>
+            <ul class="flex flex-col">
+              <li><a href="../kalender-akademik/KalenderAkademik.html" class="inline-flex items-center min-h-[44px] font-body text-body-sm text-surface-container-high hover:text-on-charcoal">Kalender Akademik</a></li>
+              <li><a href="../daftar-berita/DaftarBerita.html" class="inline-flex items-center min-h-[44px] font-body text-body-sm text-surface-container-high hover:text-on-charcoal">Berita &amp; Pengumuman</a></li>
+              <li><a href="../login-admin/LoginAdmin.html" class="inline-flex items-center min-h-[44px] font-body text-body-sm text-surface-container-high hover:text-on-charcoal">Portal Admin</a></li>
+            </ul>
+          </div>
+          <div class="flex flex-col gap-gutter-sm">
+            <h4 data-design-text-token="label-lg" class="font-label text-label-lg text-on-charcoal">Kontak Resmi</h4>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-surface-container-high">Email: humas@universitasnegeri.ac.id</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-surface-container-high tabular-nums">Telepon: (021) 786-4000</p>
+          </div>
+        </div>
+        <div class="border-t border-charcoal-soft">
+          <div class="max-w-7xl mx-auto px-page-margin lg:px-gutter-xl py-gutter-md flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-surface-container-high">© 2026 Universitas Negeri. Hak Cipta Dilindungi.</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-surface-container-high">Portal Resmi Informasi Akademik</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var toggleBtn = document.getElementById('sidebar-toggle-btn');
+      var mobileNav = document.getElementById('mobile-admin-nav');
+      if (toggleBtn && mobileNav) {
+        toggleBtn.addEventListener('click', function () {
+          if (mobileNav.hasAttribute('hidden')) mobileNav.removeAttribute('hidden');
+          else mobileNav.setAttribute('hidden', '');
+        });
+      }
+
+      var rows = [
+        { tanggal: '03 – 14 Agu 2026', judul: 'Registrasi Administrasi & UKT', tahun: '2026/2027', semester: 'Ganjil', kategori: 'Registrasi', status: 'Terbit' },
+        { tanggal: '18 – 28 Agu 2026', judul: 'Pengisian KRS & Perwalian', tahun: '2026/2027', semester: 'Ganjil', kategori: 'Registrasi', status: 'Terbit' },
+        { tanggal: '31 Agu 2026', judul: 'Awal Perkuliahan Semester Ganjil', tahun: '2026/2027', semester: 'Ganjil', kategori: 'Perkuliahan', status: 'Terbit' },
+        { tanggal: '19 – 30 Okt 2026', judul: 'Ujian Tengah Semester (UTS)', tahun: '2026/2027', semester: 'Ganjil', kategori: 'Ujian', status: 'Draf' },
+        { tanggal: '16 Jan 2027', judul: 'Wisuda Periode I Tahun 2027', tahun: '2026/2027', semester: 'Ganjil', kategori: 'Wisuda', status: 'Draf' }
+      ];
+
+      var tbody = document.getElementById('admin-table-body');
+      var countEl = document.getElementById('admin-count');
+      var form = document.getElementById('event-form');
+      var editIndexInput = document.getElementById('edit-index');
+      var formHeading = document.getElementById('form-heading');
+      var modeBadge = document.getElementById('form-mode-badge');
+      var submitLabel = document.getElementById('submit-label');
+
+      var inJudul = document.getElementById('input-judul');
+      var inTahun = document.getElementById('input-tahun');
+      var inSemester = document.getElementById('input-semester');
+      var inTanggal = document.getElementById('input-tanggal');
+      var inKategori = document.getElementById('input-kategori');
+      var inStatus = document.getElementById('input-status');
+
+      function badgeStyle(kat) {
+        if (kat === 'Registrasi') return 'bg-success-container text-on-success-container';
+        if (kat === 'Ujian') return 'bg-warning-container text-on-warning-container';
+        if (kat === 'Wisuda') return 'bg-surface-container text-on-surface-variant';
+        return 'bg-primary-container text-on-primary-container';
+      }
+
+      function statusBadgeStyle(st) {
+        if (st === 'Terbit') return 'bg-success-container text-on-success-container';
+        return 'bg-warning-container text-on-warning-container';
+      }
+
+      function renderTable() {
+        countEl.textContent = rows.length + ' kegiatan terdaftar';
+        tbody.innerHTML = rows.map(function (r, idx) {
+          return '<tr class="hover:bg-surface-container-low transition-colors duration-state-change">' +
+            '<td class="px-gutter-md py-3.5 font-mono text-mono-sm text-on-surface-variant tabular-nums whitespace-nowrap">' + r.tanggal + '</td>' +
+            '<td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface">' + r.judul + '</td>' +
+            '<td class="px-gutter-md py-3.5 font-body text-body-sm text-on-surface-variant">' + r.semester + '</td>' +
+            '<td class="px-gutter-md py-3.5"><span data-design-text-token="label-md" class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label text-label-md ' + badgeStyle(r.kategori) + '">' + r.kategori + '</span></td>' +
+            '<td class="px-gutter-md py-3.5"><span data-design-text-token="label-md" class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label text-label-md ' + statusBadgeStyle(r.status) + '">' + r.status + '</span></td>' +
+            '<td class="px-gutter-md py-2 text-right whitespace-nowrap">' +
+              '<button type="button" data-edit="' + idx + '" class="inline-flex items-center justify-center min-h-[44px] px-2.5 rounded font-label text-label-md text-primary hover:bg-primary-container/40 hover:underline mr-1">Ubah</button>' +
+              '<button type="button" data-del="' + idx + '" class="inline-flex items-center justify-center min-h-[44px] px-2.5 rounded font-label text-label-md text-error hover:bg-error-container/40 hover:underline">Hapus</button>' +
+            '</td>' +
+          '</tr>';
+        }).join('');
+
+        tbody.querySelectorAll('[data-edit]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var i = Number(btn.getAttribute('data-edit'));
+            var item = rows[i];
+            editIndexInput.value = String(i);
+            inJudul.value = item.judul;
+            inTahun.value = item.tahun;
+            inSemester.value = item.semester;
+            inTanggal.value = item.tanggal;
+            inKategori.value = item.kategori;
+            inStatus.value = item.status;
+            formHeading.textContent = 'Ubah Kegiatan';
+            modeBadge.textContent = 'Mode Ubah';
+            submitLabel.textContent = 'Perbarui Kegiatan';
+          });
+        });
+
+        tbody.querySelectorAll('[data-del]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var i = Number(btn.getAttribute('data-del'));
+            rows.splice(i, 1);
+            renderTable();
+          });
+        });
+      }
+
+      function resetForm() {
+        editIndexInput.value = '-1';
+        form.reset();
+        formHeading.textContent = 'Tambah Kegiatan Baru';
+        modeBadge.textContent = 'Mode Tambah';
+        submitLabel.textContent = 'Simpan Kegiatan';
+      }
+
+      document.getElementById('btn-new-event').addEventListener('click', resetForm);
+      document.getElementById('btn-cancel-form').addEventListener('click', resetForm);
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var item = {
+          judul: inJudul.value.trim(),
+          tahun: inTahun.value,
+          semester: inSemester.value,
+          tanggal: inTanggal.value.trim(),
+          kategori: inKategori.value,
+          status: inStatus.value
+        };
+        var idx = Number(editIndexInput.value);
+        if (idx >= 0) rows[idx] = item;
+        else rows.unshift(item);
+        resetForm();
+        renderTable();
+      });
+
+      renderTable();
+    })();
+  </script>
+
+
+</body></html>

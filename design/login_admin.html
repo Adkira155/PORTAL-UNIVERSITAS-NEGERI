@@ -1,0 +1,307 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Admin — Universitas Negeri</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1E56A0',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#164480',
+        'primary-container': '#D6E3FF',
+        'on-primary-container': '#001B3E',
+        'charcoal': '#2D343E',
+        'on-charcoal': '#FFFFFF',
+        'charcoal-soft': '#3F4852',
+        'secondary': '#424A54',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EBF1FA',
+        'on-secondary-container': '#1E252D',
+        'background': '#FFFFFF',
+        'on-background': '#14181F',
+        'surface': '#FFFFFF',
+        'on-surface': '#14181F',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F5F8FC',
+        'surface-container': '#EBF1FA',
+        'surface-container-high': '#E0E8F5',
+        'on-surface-variant': '#333B46',
+        'outline': '#5D636E',
+        'outline-variant': '#D5DCE6',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '40px',
+        'section-lg': '64px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-container-low text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-surface-container-low" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin lg:px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
+        <a href="../beranda/Beranda.html" class="flex items-center gap-gutter-sm shrink-0 min-h-[44px]">
+          <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface leading-tight">Universitas Negeri</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant hidden sm:inline">Unggul &amp; Berintegritas</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-gutter-xl">
+          <a href="../beranda/Beranda.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-5 transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Beranda</span>
+          </a>
+          <a href="../kalender-akademik/KalenderAkademik.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-5 transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Kalender Akademik</span>
+          </a>
+          <a href="../daftar-berita/DaftarBerita.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-5 transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Berita</span>
+          </a>
+          <a href="../beranda/Beranda.html#program-studi" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-5 transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Program Studi</span>
+          </a>
+          <a href="../beranda/Beranda.html#fasilitas" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-5 transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Fasilitas</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../login-admin/LoginAdmin.html" aria-current="page" data-component-id="button-charcoal" data-component-type="button" data-component-variant="secondary" class="hidden sm:inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-md py-2 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">admin_panel_settings</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Login Admin</span>
+          </a>
+          <button id="mobile-menu-btn" type="button" aria-label="Buka menu navigasi" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded text-on-surface hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-[24px]">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu Drawer -->
+      <div id="mobile-menu" hidden class="lg:hidden border-t border-outline-variant bg-surface px-page-margin py-gutter-md">
+        <nav class="flex flex-col gap-gutter-xs">
+          <a href="../beranda/Beranda.html" class="min-h-[44px] flex items-center px-3 py-2.5 rounded text-on-surface hover:bg-surface-container-low font-label text-label-lg">
+            <span data-design-text-token="label-lg">Beranda</span>
+          </a>
+          <a href="../kalender-akademik/KalenderAkademik.html" class="min-h-[44px] flex items-center px-3 py-2.5 rounded text-on-surface hover:bg-surface-container-low font-label text-label-lg">
+            <span data-design-text-token="label-lg">Kalender Akademik</span>
+          </a>
+          <a href="../daftar-berita/DaftarBerita.html" class="min-h-[44px] flex items-center px-3 py-2.5 rounded text-on-surface hover:bg-surface-container-low font-label text-label-lg">
+            <span data-design-text-token="label-lg">Berita</span>
+          </a>
+          <a href="../beranda/Beranda.html#program-studi" class="min-h-[44px] flex items-center px-3 py-2.5 rounded text-on-surface hover:bg-surface-container-low font-label text-label-lg">
+            <span data-design-text-token="label-lg">Program Studi</span>
+          </a>
+          <a href="../beranda/Beranda.html#fasilitas" class="min-h-[44px] flex items-center px-3 py-2.5 rounded text-on-surface hover:bg-surface-container-low font-label text-label-lg">
+            <span data-design-text-token="label-lg">Fasilitas</span>
+          </a>
+          <a href="../login-admin/LoginAdmin.html" class="min-h-[44px] flex items-center justify-center mt-2 px-3 py-2.5 rounded bg-primary text-on-primary text-center font-label text-label-lg">
+            <span data-design-text-token="label-lg">Login Admin</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 flex items-center justify-center px-page-margin py-section-sm lg:py-section-lg">
+      <div class="w-full max-w-md bg-surface border border-outline-variant rounded-lg p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-col items-center text-center gap-gutter-sm">
+          <div class="w-12 h-12 rounded-lg bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">admin_panel_settings</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Login Admin Portal</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Masuk untuk mengelola kalender akademik dan publikasi resmi Universitas Negeri.
+            </p>
+          </div>
+        </div>
+
+        <form action="../dashboard-admin/DashboardAdmin.html" class="flex flex-col gap-gutter-md">
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Email Institusi</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 pointer-events-none">mail</span>
+              <input type="email" value="admin.akademik@universitasnegeri.ac.id" placeholder="admin@universitasnegeri.ac.id" inputmode="email" required class="w-full min-h-[44px] rounded border border-outline-variant bg-surface pl-10 pr-gutter-md py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+            </div>
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Kata Sandi</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 pointer-events-none">lock</span>
+              <input id="password-input" type="password" value="••••••••••••" placeholder="Masukkan kata sandi" autocomplete="current-password" required class="w-full min-h-[44px] rounded border border-outline-variant bg-surface pl-10 pr-12 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+              <button id="toggle-password" type="button" aria-label="Tampilkan kata sandi" class="absolute right-0 w-11 h-11 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface">
+                <span class="material-symbols-outlined text-[18px]">visibility</span>
+              </button>
+            </div>
+          </label>
+
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <label class="inline-flex items-center gap-gutter-xs min-h-[44px] cursor-pointer">
+              <input type="checkbox" class="rounded border-outline-variant text-primary focus:ring-primary">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Ingat sesi saya</span>
+            </label>
+            <a href="#" class="inline-flex items-center min-h-[44px] font-label text-label-md text-primary hover:underline">
+              <span data-design-text-token="label-md">Lupa kata sandi?</span>
+            </a>
+          </div>
+
+          <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="mt-gutter-xs w-full min-h-[44px] inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Masuk ke Dasbor</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </button>
+        </form>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-charcoal text-on-charcoal">
+      <div class="max-w-7xl mx-auto px-page-margin lg:px-gutter-xl py-section-sm grid grid-cols-1 md:grid-cols-3 gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">school</span>
+            </div>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-charcoal">Universitas Negeri</span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-surface-container-high">
+            Jl. Pendidikan Nasional No. 1, Kompleks Kampus Terpadu, Indonesia 16424.
+          </p>
+        </div>
+        <div class="flex flex-col gap-gutter-sm">
+          <h4 data-design-text-token="label-lg" class="font-label text-label-lg text-on-charcoal">Tautan Akademik</h4>
+          <ul class="flex flex-col">
+            <li><a href="../kalender-akademik/KalenderAkademik.html" class="inline-flex items-center min-h-[44px] font-body text-body-sm text-surface-container-high hover:text-on-charcoal">Kalender Akademik</a></li>
+            <li><a href="../daftar-berita/DaftarBerita.html" class="inline-flex items-center min-h-[44px] font-body text-body-sm text-surface-container-high hover:text-on-charcoal">Berita &amp; Pengumuman</a></li>
+            <li><a href="../login-admin/LoginAdmin.html" class="inline-flex items-center min-h-[44px] font-body text-body-sm text-surface-container-high hover:text-on-charcoal">Portal Admin</a></li>
+          </ul>
+        </div>
+        <div class="flex flex-col gap-gutter-sm">
+          <h4 data-design-text-token="label-lg" class="font-label text-label-lg text-on-charcoal">Kontak Resmi</h4>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-surface-container-high">Email: humas@universitasnegeri.ac.id</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-surface-container-high tabular-nums">Telepon: (021) 786-4000</p>
+        </div>
+      </div>
+      <div class="border-t border-charcoal-soft">
+        <div class="max-w-7xl mx-auto px-page-margin lg:px-gutter-xl py-gutter-md flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-surface-container-high">© 2026 Universitas Negeri. Hak Cipta Dilindungi.</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-surface-container-high">Portal Resmi Informasi Akademik</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('mobile-menu-btn');
+      var menu = document.getElementById('mobile-menu');
+      if (btn && menu) {
+        btn.addEventListener('click', function () {
+          var isHidden = menu.hasAttribute('hidden');
+          if (isHidden) {
+            menu.removeAttribute('hidden');
+            btn.setAttribute('aria-expanded', 'true');
+          } else {
+            menu.setAttribute('hidden', '');
+            btn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      var toggleBtn = document.getElementById('toggle-password');
+      var pwdInput = document.getElementById('password-input');
+      if (toggleBtn && pwdInput) {
+        toggleBtn.addEventListener('click', function () {
+          var isPwd = pwdInput.getAttribute('type') === 'password';
+          pwdInput.setAttribute('type', isPwd ? 'text' : 'password');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
