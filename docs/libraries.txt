@@ -1,0 +1,26 @@
+Pustaka langsung (versi dari composer.lock dan package-lock.json)
+
+PHP / Composer
+php ^8.3
+laravel/framework 13.49.0
+laravel/tinker 3.2.0
+league/flysystem-aws-s3-v3 3.0.0
+
+Composer (pengembangan)
+fakerphp/faker 1.24.1
+laravel/pail 1.3.0
+laravel/pint 1.33.0
+mockery/mockery 1.6.15
+nunomaduro/collision 8.10.0
+phpunit/phpunit 12.5.50
+
+JavaScript / npm
+alpinejs 3.17.6
+
+npm (pengembangan)
+@tailwindcss/vite 4.3.5
+axios 1.23.0
+concurrently 9.2.5
+laravel-vite-plugin 2.1.0
+tailwindcss 4.3.5
+vite 7.3.8
